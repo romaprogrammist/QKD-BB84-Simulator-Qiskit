@@ -997,11 +997,12 @@ class QuantumApp(ctk.CTk):
             if introduce_eve and remaining_eve is not None and len(remaining_alice) > 0:
                 eve_info_frac = np.sum(remaining_eve == remaining_alice) / float(len(remaining_alice))
 
+            toeplitz_seed = int(rng.integers(0, 2**63 - 1))
             amp_alice_bits, amp_alice_hex, final_len = privacy_amplification(
-                corrected_alice, qber_est=qber_est, leaked_ec_bits=leaked_ec_bits, eve_info_fraction=eve_info_frac, rng=rng
+                corrected_alice, qber_est=qber_est, leaked_ec_bits=leaked_ec_bits, eve_info_fraction=eve_info_frac, rng=np.random.default_rng(toeplitz_seed)
             )
             amp_bob_bits, amp_bob_hex, _ = privacy_amplification(
-                corrected_bob, qber_est=qber_est, leaked_ec_bits=leaked_ec_bits, eve_info_fraction=eve_info_frac, rng=rng
+                corrected_bob, qber_est=qber_est, leaked_ec_bits=leaked_ec_bits, eve_info_fraction=eve_info_frac, rng=np.random.default_rng(toeplitz_seed)
             )
 
             keys_match = np.array_equal(amp_alice_bits, amp_bob_bits) and final_len > 0
@@ -1023,7 +1024,7 @@ class QuantumApp(ctk.CTk):
 
                 if final_len > 0:
                     amp_eve_bits, _, _ = privacy_amplification(
-                        remaining_eve, qber_est=qber_est, leaked_ec_bits=leaked_ec_bits, eve_info_fraction=eve_info_frac, rng=rng
+                        remaining_eve, qber_est=qber_est, leaked_ec_bits=leaked_ec_bits, eve_info_fraction=eve_info_frac, rng=np.random.default_rng(toeplitz_seed)
                     )
                     eve_final_corr = (
                         np.sum(amp_eve_bits == amp_alice_bits) / float(final_len)
@@ -1040,6 +1041,11 @@ class QuantumApp(ctk.CTk):
                 status_text = "ОБНАРУЖЕН ВЗЛОМ!"
                 self.log(
                     f"!!! {status_text} QBER ({qber_est*100:.1f}%) выше предела Шора-Прескилла (11%). Ключ СКОМПРОМЕТИРОВАН! !!!"
+                )
+            elif not keys_match:
+                status_text = "КЛЮЧ ОТКЛОНЕН"
+                self.log(
+                    f"⚠ {status_text}: QBER ({qber_est*100:.1f}%) в пределах нормы, но остаточной энтропии после Cascade недостаточно для генерации ключа (L < 4 бит). Увеличьте число кубитов."
                 )
             else:
                 status_text = "БЕЗОПАСНО"
