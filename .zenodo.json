@@ -1,0 +1,38 @@
+{
+  "title": "QKD-BB84-Simulator-Qiskit (v3.5): Программно-аппаратный симулятор квантового распределения ключей BB84 и инженерный планировщик сетей QKD",
+  "description": "<p><strong>QKD-BB84-Simulator-Qiskit (v3.5)</strong> — интегрированная программно-аппаратная платформа на базе Python и IBM Qiskit (<code>qiskit-aer</code>) для моделирования протокола квантового распределения ключей (КРК) BB84 на уровне квантовых схем, физического расчёта волоконно-оптических линий связи (ВОЛС), анализа криптографической устойчивости к активным атакам перехвата и проектирования топологий сетей QKD с учётом фундаментального предела Пирандолы — Лоренцы — Оттавиани — Бэйнса (<strong>PLOB</strong>).</p><ul><li><strong>Квантовая симуляция (IBM Qiskit):</strong> моделирование состояний, деполяризующего шума (операторы Паули X, Z, Y) и трёх стратегий подслушивания (Intercept-Resend, атака Брайтбарда под углом 22.5°, когерентная атака с квантовой памятью).</li><li><strong>Физическая модель канала ВОЛС и детекторов:</strong> затухание оптического волокна, квантовая эффективность, темновые отсчёты и эффекты послеимпульсов для однофотонных детекторов SPAD и SNSPD.</li><li><strong>Классическая постобработка:</strong> многоитерационная коррекция ошибок по протоколу Cascade и усиление секретности (Privacy Amplification) через универсальное хэширование матрицами Тёплица в соответствии с границей Шора — Прескилла.</li><li><strong>Планирование сетей QKD:</strong> расчёт скорости генерации секретного ключа (SKR) и предельной дальности связи относительно теоретической границы PLOB.</li></ul><p><strong>Автор и разработчик:</strong> Максимов Роман Викторович (Maksimov Roman Viktorovich) | ORCID: 0009-0005-1933-6289 | GitHub: romaprogrammist | Контакт для связи: romaprogrammist@gmail.com</p>",
+  "upload_type": "software",
+  "license": "gpl-3.0-or-later",
+  "language": "rus",
+  "creators": [
+    {
+      "name": "Максимов, Роман Викторович",
+      "orcid": "0009-0005-1933-6289"
+    }
+  ],
+  "contributors": [
+    {
+      "name": "Михалычев, А. Б.",
+      "type": "Supervisor",
+      "affiliation": "Центр «Квантовая оптика и квантовая информатика», Институт физики НАН Беларуси"
+    },
+    {
+      "name": "Андреев, С. Н.",
+      "type": "Other",
+      "affiliation": "НТЦ Телекоммуникаций, Институт цифрового неба, МФТИ (Физтех)"
+    }
+  ],
+  "notes": "Автор: Максимов Роман Викторович (Maksimov Roman Viktorovich) | ORCID: https://orcid.org/0009-0005-1933-6289 | GitHub: https://github.com/romaprogrammist/QKD-BB84-Simulator-Qiskit | Email: romaprogrammist@gmail.com",
+  "keywords": [
+    "Quantum Key Distribution",
+    "BB84",
+    "IBM Qiskit",
+    "Quantum Cryptography",
+    "Post-Quantum Security",
+    "Privacy Amplification",
+    "Toeplitz Matrices",
+    "Cascade Error Correction",
+    "PLOB Bound",
+    "QBER"
+  ]
+}
