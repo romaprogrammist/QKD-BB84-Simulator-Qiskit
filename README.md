@@ -4,7 +4,7 @@
 [![IBM Qiskit](https://img.shields.io/badge/Quantum-IBM%20Qiskit%20%7C%20Aer-6929C4?logo=qiskit&logoColor=white)](https://www.ibm.com/quantum/qiskit)
 [![Protocol BB84](https://img.shields.io/badge/Protocol-BB84%20QKD-008080)](https://en.wikipedia.org/wiki/BB84)
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24649042.svg)](https://doi.org/10.5281/zenodo.24649042)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24649041.svg)](https://doi.org/10.5281/zenodo.24649041)
 
 **Программно-аппаратный симулятор квантового распределения ключей (BB84) и инженерный планировщик сетей QKD.**
 
@@ -199,9 +199,9 @@ SHA-256 (Алиса / Боб):     5f4dcc3b5aa765d61d8327deb882cf99 (совпа�
   author       = {Максимов, Роман Викторович},
   title        = {QKD-BB84-Simulator-Qiskit: Программно-аппаратный симулятор квантового распределения ключей BB84 и планировщик сетей QKD},
   year         = {2026},
-  version      = {3.5.0},
+  version      = {3.5.1},
   publisher    = {Zenodo},
-  doi          = {10.5281/zenodo.24649042},
+  doi          = {10.5281/zenodo.24649041},
   howpublished = {\url{https://github.com/romaprogrammist/QKD-BB84-Simulator-Qiskit}}
 }
 ```
