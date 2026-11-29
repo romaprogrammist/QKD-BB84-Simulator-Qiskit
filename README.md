@@ -121,8 +121,6 @@ pip install -r requirements.txt
 # Запуск интерактивного графического интерфейса (v3.5)
 python QKD_sim_GUI.py
 
-# Запуск консольного режима пакетного моделирования
-python BB84_Sim.py
 ```
 
 ---
@@ -132,7 +130,6 @@ python BB84_Sim.py
 ```text
 QKD-BB84-Simulator-Qiskit/
 ├── QKD_sim_GUI.py          # Основное приложение с графическим интерфейсом (v3.5)
-├── BB84_Sim.py             # Консольный модуль для пакетного моделирования
 ├── requirements.txt        # Зависимости Python
 ├── LICENSE                 # Текст лицензии GNU GPLv3
 ├── .zenodo.json            # Метаданные для научного архивирования (DOI)
