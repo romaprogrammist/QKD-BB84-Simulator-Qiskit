@@ -102,7 +102,7 @@ $$
 ## Технологический стек
 
 - **Язык программирования:** Python 3.10+
-- **Квантовое моделирование:** `qiskit`, `qiskit-aer` (`AerSimulator` с методом `stabilizer`)
+- **Квантовое моделирование:** `qiskit`, `qiskit-aer` (`AerSimulator` с методом `matrix_product_state`)
 - **Математический аппарат:** `numpy` (векторизованные операции над матрицами Тёплица и ГПСЧ)
 - **Интерфейс и визуализация:** `customtkinter`, `matplotlib` (`FigureCanvasTkAgg`)
 - **Криптографические примитивы:** `hashlib` (`SHA-256`)

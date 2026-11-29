@@ -212,7 +212,7 @@ def measure_qubits(qc_to_measure, bases, target_qubits=None, rng=None):
     try:
         if AER_AVAILABLE:
             # Для квантовых состояний BB84 симулятор stabilizer работает существенно быстрее
-            simulator = AerSimulator(method="stabilizer")
+            simulator = AerSimulator(method="matrix_product_state")
             job = simulator.run(qc_copy, shots=1)
             result = job.result().get_counts()
         else:
