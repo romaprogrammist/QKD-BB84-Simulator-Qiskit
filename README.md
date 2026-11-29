@@ -196,7 +196,9 @@ SHA-256 (Алиса / Боб):     5f4dcc3b5aa765d61d8327deb882cf99 (совпа�
   author       = {Максимов, Роман Викторович},
   title        = {QKD-BB84-Simulator-Qiskit: Программно-аппаратный симулятор квантового распределения ключей BB84 и планировщик сетей QKD},
   year         = {2026},
-  version      = {3.5},
+  version      = {3.5.0},
+  publisher    = {Zenodo},
+  doi          = {10.5281/zenodo.24649042},
   howpublished = {\url{https://github.com/romaprogrammist/QKD-BB84-Simulator-Qiskit}}
 }
 ```
