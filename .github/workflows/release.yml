@@ -1,0 +1,108 @@
+name: Build & Release QKD Simulator (Windows + Linux)
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - '*.py'
+      - 'requirements.txt'
+      - '.github/workflows/release.yml'
+  release:
+    types: [ published ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    name: Сборка Windows (.exe)
+    runs-on: windows-latest
+    steps:
+      - name: Клонирование репозитория
+        uses: actions/checkout@v4
+
+      - name: Установка Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Установка зависимостей и PyInstaller
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install pyinstaller
+
+      - name: Компиляция QKD-BB84-Simulator-Windows.exe
+        run: |
+          pyinstaller --onefile --noconsole --name QKD-BB84-Simulator-Windows `
+            --collect-all customtkinter `
+            --collect-all qiskit `
+            --collect-all qiskit_aer `
+            QKD_sim_GUI.py
+
+      - name: Загрузка Windows EXE в артефакты
+        uses: actions/upload-artifact@v4
+        with:
+          name: QKD-BB84-Simulator-Windows
+          path: dist/QKD-BB84-Simulator-Windows.exe
+
+  build-linux:
+    name: Сборка Linux (x86_64)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Клонирование репозитория
+        uses: actions/checkout@v4
+
+      - name: Установка Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Установка зависимостей и PyInstaller
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install pyinstaller
+
+      - name: Компиляция QKD-BB84-Simulator-Linux
+        run: |
+          pyinstaller --onefile --name QKD-BB84-Simulator-Linux \
+            --collect-all customtkinter \
+            --collect-all qiskit \
+            --collect-all qiskit_aer \
+            QKD_sim_GUI.py
+          chmod +x dist/QKD-BB84-Simulator-Linux
+
+      - name: Загрузка Linux-бинарника в артефакты
+        uses: actions/upload-artifact@v4
+        with:
+          name: QKD-BB84-Simulator-Linux
+          path: dist/QKD-BB84-Simulator-Linux
+
+  publish-release:
+    name: Прикрепление сборок к GitHub Release
+    needs: [ build-windows, build-linux ]
+    if: github.event_name == 'release'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Скачивание артефактов сборки
+        uses: actions/download-artifact@v4
+        with:
+          path: release-assets
+          merge-multiple: true
+
+      - name: Генерация контрольных сумм SHA256SUMS.txt
+        run: |
+          cd release-assets
+          sha256sum QKD-BB84-Simulator-Windows.exe QKD-BB84-Simulator-Linux > SHA256SUMS.txt
+
+      - name: Публикация файлов в Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            release-assets/QKD-BB84-Simulator-Windows.exe
+            release-assets/QKD-BB84-Simulator-Linux
+            release-assets/SHA256SUMS.txt
