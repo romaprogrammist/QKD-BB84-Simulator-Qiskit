@@ -13,13 +13,13 @@
   "contributors": [
     {
       "name": "Михалычев, А. Б.",
-      "type": "Reviewer",
-      "affiliation": "Центр «Квантовая оптика и квантовая информатика», Институт физики им. Б. И. Степанова НАН Беларуси"
+      "type": "Other",
+      "affiliation": "Рецензент; Центр «Квантовая оптика и квантовая информатика», Институт физики им. Б. И. Степанова НАН Беларуси"
     },
     {
       "name": "Андреев, С. Н.",
-      "type": "Reviewer",
-      "affiliation": "НТЦ Телекоммуникаций, Институт цифрового неба, МФТИ (Физтех)"
+      "type": "Other",
+      "affiliation": "Рецензент; НТЦ Телекоммуникаций, Институт цифрового неба, МФТИ (Физтех)"
     }
   ],
   "notes": "Автор: Максимов Роман Викторович (Maksimov Roman Viktorovich) | ORCID: https://orcid.org/0009-0005-1933-6289 | GitHub: https://github.com/romaprogrammist/QKD-BB84-Simulator-Qiskit | Email: rommaxcontact@gmail.com",
