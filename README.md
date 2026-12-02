@@ -1,4 +1,4 @@
-# QKD-BB84-Simulator-Qiskit (v3.5)
+# QKD-BB84-Simulator-Qiskit
 
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![IBM Qiskit](https://img.shields.io/badge/Quantum-IBM%20Qiskit%20%7C%20Aer-6929C4?logo=qiskit&logoColor=white)](https://www.ibm.com/quantum/qiskit)
