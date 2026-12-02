@@ -1,38 +1,48 @@
 {
-  "title": "QKD-BB84-Simulator-Qiskit (v3.5): Программно-аппаратный симулятор квантового распределения ключей BB84 и инженерный планировщик сетей QKD",
-  "description": "<p><strong>QKD-BB84-Simulator-Qiskit (v3.5)</strong> — интегрированная программно-аппаратная платформа на базе Python и IBM Qiskit (<code>qiskit-aer</code>) для моделирования протокола квантового распределения ключей (КРК) BB84 на уровне квантовых схем, физического расчёта волоконно-оптических линий связи (ВОЛС), анализа криптографической устойчивости к активным атакам перехвата и проектирования топологий сетей QKD с учётом фундаментального предела Пирандолы — Лоренцы — Оттавиани — Бэйнса (<strong>PLOB</strong>).</p><ul><li><strong>Квантовая симуляция (IBM Qiskit):</strong> моделирование состояний, деполяризующего шума (операторы Паули X, Z, Y) и трёх стратегий подслушивания (Intercept-Resend, атака Брайтбарда под углом 22.5°, когерентная атака с квантовой памятью).</li><li><strong>Физическая модель канала ВОЛС и детекторов:</strong> затухание оптического волокна, квантовая эффективность, темновые отсчёты и эффекты послеимпульсов для однофотонных детекторов SPAD и SNSPD.</li><li><strong>Классическая постобработка:</strong> многоитерационная коррекция ошибок по протоколу Cascade и усиление секретности (Privacy Amplification) через универсальное хэширование матрицами Тёплица в соответствии с границей Шора — Прескилла.</li><li><strong>Планирование сетей QKD:</strong> расчёт скорости генерации секретного ключа (SKR) и предельной дальности связи относительно теоретической границы PLOB.</li></ul><p><strong>Автор и разработчик:</strong> Максимов Роман Викторович (Maksimov Roman Viktorovich) | ORCID: 0009-0005-1933-6289 | GitHub: romaprogrammist | Контакт для связи: rommaxcontact@gmail.com</p>",
+  "title": "QKD-BB84-Simulator-Qiskit: Quantum Key Distribution (BB84) Protocol Simulator and Fiber-Optic QKD Network Planner",
+  "description": "<p><strong>QKD-BB84-Simulator-Qiskit</strong> is an open-source Python-based simulation environment built on the IBM Qiskit (<code>qiskit-aer</code>) framework for quantum-circuit-level modeling of the BB84 Quantum Key Distribution (QKD) protocol, cryptographic vulnerability analysis, and physical-layer engineering of fiber-optic QKD links.</p><p><strong>Core Architecture &amp; Capabilities:</strong></p><ul><li><strong>Quantum Circuit Simulation:</strong> State preparation and measurement in rectilinear (Z) and diagonal (X) bases, symmetric depolarizing channel noise modeling (Pauli-X, Y, Z error operators), and three eavesdropping strategies: standard Intercept-Resend, intermediate-basis Breidbart attack (22.5&deg; rotation), and a simplified quantum memory entanglement model.</li><li><strong>Classical Post-Processing Pipeline:</strong> Multi-pass interactive Cascade error correction with dynamic block parity checks and information-theoretic privacy amplification via universal 2-hashing using Toeplitz matrices bounded by the Shor–Preskill secret key rate limit.</li><li><strong>Physical Channel &amp; Detector Modeling:</strong> Engineering calculations for fiber-optic links incorporating optical attenuation, single-photon detector quantum efficiency, dark count rates, and afterpulsing effects for SPAD and SNSPD detectors.</li><li><strong>QKD Network Planning:</strong> Estimation of Quantum Bit Error Rate (QBER), Signal-to-Noise Ratio (SNR), Secret Key Rate (SKR), and maximum transmission distance benchmarked against the fundamental Pirandola–Laurenza–Ottaviani–Bianchi (PLOB) repeaterless bound.</li></ul><p>The software includes a graphical user interface (GUI) for interactive parameter configuration, real-time visualization of channel degradation, and automated security threshold verification (QBER &ge; 11%).</p><hr><p><strong>Краткое описание (RU):</strong> Открытый программный симулятор протокола квантового распределения ключей BB84 на базе Python и IBM Qiskit (<code>qiskit-aer</code>). Включает моделирование квантовых схем с деполяризующим шумом, анализ трёх сценариев перехвата (Intercept-Resend, атака под углом 22.5&deg;, упрощённая модель квантовой памяти), классическую постобработку (протокол Cascade и хэширование матрицами Тёплица по границе Шора — Прескилла), а также инженерный планировщик волоконно-оптических линий связи (расчёт SKR, SNR и предельной дальности относительно фундаментальной границы PLOB).</p>",
   "upload_type": "software",
   "license": "gpl-3.0-or-later",
-  "language": "rus",
+  "copyright": "Copyright (C) 2025-2026 Roman Viktorovich Maksimov",
+  "language": "eng",
   "creators": [
     {
-      "name": "Максимов, Роман Викторович",
+      "name": "Maksimov, Roman Viktorovich",
+      "affiliation": "State Educational Institution 'Secondary School No. 2 of Pastavy named after N. M. Osenenko', Belarus",
       "orcid": "0009-0005-1933-6289"
     }
   ],
   "contributors": [
     {
-      "name": "Михалычев, А. Б.",
+      "name": "Mikhalychev, Alexander Borisovich",
       "type": "Other",
-      "affiliation": "Рецензент; Центр «Квантовая оптика и квантовая информатика», Институт физики им. Б. И. Степанова НАН Беларуси"
+      "affiliation": "Reviewer; B. I. Stepanov Institute of Physics, National Academy of Sciences of Belarus"
     },
     {
-      "name": "Андреев, С. Н.",
+      "name": "Andreev, Sergey Nikolaevich",
       "type": "Other",
-      "affiliation": "Рецензент; НТЦ Телекоммуникаций, Институт цифрового неба, МФТИ (Физтех)"
+      "affiliation": "Reviewer; Research and Technology Center of Telecommunications, Institute of Digital Sky, Moscow Institute of Physics and Technology (MIPT)"
     }
   ],
-  "notes": "Автор: Максимов Роман Викторович (Maksimov Roman Viktorovich) | ORCID: https://orcid.org/0009-0005-1933-6289 | GitHub: https://github.com/romaprogrammist/QKD-BB84-Simulator-Qiskit | Email: rommaxcontact@gmail.com",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/romaprogrammist/QKD-BB84-Simulator-Qiskit/",
+      "relation": "isSupplementTo",
+      "scheme": "url",
+      "resource_type": "software"
+    }
+  ],
   "keywords": [
     "Quantum Key Distribution",
-    "BB84",
+    "QKD",
+    "BB84 Protocol",
     "IBM Qiskit",
     "Quantum Cryptography",
-    "Post-Quantum Security",
     "Privacy Amplification",
     "Toeplitz Matrices",
     "Cascade Error Correction",
     "PLOB Bound",
-    "QBER"
+    "QBER",
+    "Fiber-Optic Communications"
   ]
 }
