@@ -4,7 +4,7 @@
 [![IBM Qiskit](https://img.shields.io/badge/Quantum-IBM%20Qiskit%20%7C%20Aer-6929C4?logo=qiskit&logoColor=white)](https://www.ibm.com/quantum/qiskit)
 [![Protocol BB84](https://img.shields.io/badge/Protocol-BB84%20QKD-008080)](https://en.wikipedia.org/wiki/BB84)
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
-[[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24649041.svg)](https://doi.org/10.5281/zenodo.24649041)](https://doi.org/10.5281/zenodo.24649041)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24649041.svg)](https://doi.org/10.5281/zenodo.24649041)]
 
 **Программно-аппаратный симулятор квантового распределения ключей (BB84) и инженерный планировщик сетей QKD.**
 
